@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jean Huynh — Cascadeur · Stunt performer</title>
-<meta name="description" content="Jean Huynh, cascadeur physique : chutes, impacts, combat armé, câble. Taekwondo 5e dan. Vu dans The Old Guard 2, Jack Ryan, Sous la Seine.">
+<meta name="description" content="Jean Huynh, cascadeur physique : chutes, impacts, combat armé, câblage. Taekwondo 5e dan. Vu dans The Old Guard 2, Jack Ryan, Sous la Seine.">
 <meta property="og:title" content="Jean Huynh — Cascadeur">
-<meta property="og:description" content="Chutes, impacts, combat armé, câble. Showreel, set card et filmographie.">
+<meta property="og:description" content="Chutes, impacts, combat armé, câblage. Showreel, set card et filmographie.">
 <meta property="og:image" content="assets/img/showreel.jpg">
 <meta name="theme-color" content="#101010">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <style>
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #101010; }
@@ -888,12 +888,97 @@ body { margin: 0; background: #101010; }
 
 .reel-frame.is-playing { cursor: default; }
 .reel-frame iframe { position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; border: 0; background: #000; }
+
+/* ===== Passe "pro" : typo, showreel plein écran, filmo horizontale, dock, curseur ===== */
+.jx { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 400; letter-spacing: -0.011em; }
+.bio-txt p, .sec-note, .mc p, .ch p, .press-p, .press-list li, .book-p, .hero-tag, .round p, .pc-d, .info dd, .honor p { font-family: 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.011em; }
+.bio-txt p { font-size: 18px; line-height: 1.7; }
+.bio-txt p:first-child { font-size: 22px; line-height: 1.5; }
+.hero-tag { font-size: 18px; }
+
+/* Titres : apparition ligne par ligne */
+.hd { animation: none !important; }
+.hd .mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hd .mask-in { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .25em; transform: translateY(108%); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.hd.in .mask-in { transform: none; }
+.hd.split { display: flex; flex-wrap: nowrap; align-items: baseline; column-gap: .25em; }
+
+/* Chiffres clés en grand */
+.mstats b { font-size: clamp(72px, 8.4vw, 136px); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+
+/* Diffuseurs */
+.platforms { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 38px; font-family: 'Oswald', sans-serif; font-size: clamp(20px, 2vw, 30px); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: rgba(243,240,234,.42); }
+.platforms span { transition: color .25s; }
+.platforms span:hover { color: #F3F0EA; }
+.platforms .pl-l { font-size: 12px; font-weight: 400; letter-spacing: .16em; color: rgba(243,240,234,.7); }
+.platforms .pl-l:hover { color: rgba(243,240,234,.7); }
+
+/* Showreel : zoom au défilement jusqu'au plein écran */
+.reel { padding-bottom: 0; }
+.reel-stage { position: relative; height: 175vh; margin-top: 30px; }
+.reel-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.reel-stage .reel-frame { margin-top: 0; width: min(1192px, 90vw); max-height: 100vh; flex: none; will-change: width; }
+
+/* Filmographie : défilement horizontal */
+.filmo { padding-bottom: 60px; }
+.hs { position: relative; }
+.hs-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.hs .posters { margin-top: 0; display: flex; flex-wrap: nowrap; gap: 26px; width: max-content; padding: 0 max(4.5vw, calc((100vw - 1320px) / 2 + 64px)); will-change: transform; }
+.hs .pc { flex: none; width: clamp(220px, 19vw, 300px); animation: none !important; }
+.hs-bar { position: absolute; left: max(4.5vw, calc((100vw - 1320px) / 2 + 64px)); right: max(4.5vw, calc((100vw - 1320px) / 2 + 64px)); bottom: 7vh; height: 1px; background: rgba(243,240,234,.15); }
+.hs-bar i { display: block; height: 100%; background: #ED392D; transform-origin: left; transform: scaleX(var(--hp, 0)); }
+.filmo .imdb { margin-top: 10px; }
+
+/* Parallaxe images */
+.gi img, .press-img .pic { top: -8%; height: 116%; }
+
+/* Dock d'actions */
+.dock { position: fixed; z-index: 100; left: 50%; bottom: 22px; display: flex; gap: 4px; padding: 6px; translate: -50% 160%; background: rgba(16,16,16,.78); border: 1px solid rgba(243,240,234,.14); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+.dock.on { translate: -50% 0; }
+.dock-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: #F3F0EA; text-decoration: none; transition: background-color .2s; }
+.dock-b:hover { background: rgba(243,240,234,.08); }
+.dock-b .ic { width: 14px; height: 14px; color: #FF5A4E; }
+.dock-b.is-main { background: #C92A20; }
+.dock-b.is-main:hover { background: #ED392D; color: #101010; }
+
+/* Curseur */
+.cur { position: fixed; z-index: 130; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(243,240,234,.7); border-radius: 50%; pointer-events: none; opacity: 0; display: grid; place-items: center; transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s, opacity .3s; }
+.cur.on { opacity: 1; }
+.cur.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: #ED392D; }
+.cur.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: #C92A20; border-color: #C92A20; }
+.cur-l { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #F3F0EA; opacity: 0; transition: opacity .2s; }
+.cur.is-label .cur-l { opacity: 1; }
+
+@media (max-width: 900px) {
+  .reel-stage { height: auto; margin-top: 40px; }
+  .reel-sticky { position: static; height: auto; padding: 0 clamp(20px, 4.5vw, 64px); }
+  .reel-stage .reel-frame { width: 100% !important; }
+  .hs-sticky { position: static; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px 0 30px; }
+  .hs .posters { padding: 0 20px; transform: none !important; }
+  .hs .pc { width: 200px; scroll-snap-align: start; }
+  .hs-bar { display: none; }
+  .hs { height: auto !important; }
+  .dock { left: 12px; right: 12px; translate: 0 160%; justify-content: stretch; }
+  .dock.on { translate: 0 0; }
+  .dock-b { flex: 1; justify-content: center; padding: 0 8px; font-size: 12px; letter-spacing: .08em; }
+}
+@media (pointer: coarse) { .cur { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cur { display: none; } .hd .mask-in { transform: none; transition: none; } }
+.hd.split .mask { flex: 1 1 auto; min-width: 0; }
+.foot { padding-bottom: 110px; }
+
 </style>
 </head>
 <body>
 <div class="jx is-fr" id="top">
   <div class="progress" aria-hidden="true"></div>
   <div class="grain-fx" aria-hidden="true"></div>
+  <div class="cur" aria-hidden="true"><span class="cur-l"></span></div>
+  <nav class="dock" aria-label="Actions rapides · Quick actions">
+    <a class="dock-b is-main" href="#contact"><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></a>
+    <a class="dock-b" href="#showreel"><svg class="ic ic-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>Showreel</a>
+    <a class="dock-b" href="#setcard">Set card</a>
+  </nav>
 
   <div class="topbar">
     <div class="wrap topbar-in">
@@ -945,9 +1030,9 @@ body { margin: 0; background: #101010; }
           <p class="badge"><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></p>
         </div>
         <div class="hero-role">
-          <p class="tags"><span lang="fr">Combat</span><span lang="en">Fight</span><i></i><span lang="fr">Chutes</span><span lang="en">Falls</span><i></i><span lang="fr">Câble</span><span lang="en">Wire</span><i></i><span lang="fr">Eau</span><span lang="en">Water</span></p>
+          <p class="tags"><span lang="fr">Combat</span><span lang="en">Fight</span><i></i><span lang="fr">Chutes</span><span lang="en">Falls</span><i></i><span lang="fr">Câblage</span><span lang="en">Wire</span><i></i><span lang="fr">Eau</span><span lang="en">Water</span></p>
         </div>
-        <p class="hero-tag"><span lang="fr">Chutes, impacts, combat armé, câble. Vu sur <strong>The Old Guard 2</strong>, <strong>Jack Ryan</strong> et <strong>Sous la Seine</strong>. Prêt pour la prise.</span><span lang="en">Falls, impacts, weapon fights, wire work. Seen in <strong>The Old Guard 2</strong>, <strong>Jack Ryan</strong> and <strong>Under Paris</strong>. Ready for the take.</span></p>
+        <p class="hero-tag"><span lang="fr">Chutes, impacts, combat armé, câblage. Vu sur <strong>The Old Guard 2</strong>, <strong>Jack Ryan</strong> et <strong>Sous la Seine</strong>. Prêt pour la prise.</span><span lang="en">Falls, impacts, weapon fights, wire work. Seen in <strong>The Old Guard 2</strong>, <strong>Jack Ryan</strong> and <strong>Under Paris</strong>. Ready for the take.</span></p>
         <ul class="stats">
           <li><b>1,70 m</b><span><span lang="fr">Taille</span><span lang="en">Height</span> · 5′7″</span></li>
           <li><b>60 kg</b><span><span lang="fr">Poids</span><span lang="en">Weight</span> · 132 lbs</span></li>
@@ -983,9 +1068,12 @@ body { margin: 0; background: #101010; }
           <p class="kick"><span lang="fr">Bobine 01 — Bande démo</span><span lang="en">Reel 01 — Demo reel</span></p>
           <h2 class="hd">Showreel<span class="r">.</span></h2>
         </div>
-        <p class="sec-note"><span lang="fr">Combats, chutes, câble et cascades aquatiques&nbsp;: une sélection de son travail sur les plateaux.</span><span lang="en">Fights, falls, wire work and water stunts: a selection of his work on set.</span></p>
+        <p class="sec-note"><span lang="fr">Combats, chutes, câblage et cascades aquatiques&nbsp;: une sélection de son travail sur les plateaux.</span><span lang="en">Fights, falls, wire work and water stunts: a selection of his work on set.</span></p>
       </div>
-      <a class="reel-frame reveal" href="https://www.youtube.com/watch?v=VIqqSGx5h1s" target="_blank" rel="noopener" data-yt="VIqqSGx5h1s" aria-label="Lire le showreel de Jean Huynh · Play Jean Huynh’s showreel">
+    </div>
+    <div class="reel-stage" id="reelStage">
+      <div class="reel-sticky">
+      <a class="reel-frame" href="https://www.youtube.com/watch?v=VIqqSGx5h1s" target="_blank" rel="noopener" data-yt="VIqqSGx5h1s" aria-label="Lire le showreel de Jean Huynh · Play Jean Huynh’s showreel">
         <img class="pic" src="assets/img/showreel.jpg" alt="" loading="lazy" decoding="async">
         <span class="reel-shade" aria-hidden="true"></span>
         <span class="reel-lb t" aria-hidden="true"></span><span class="reel-lb b" aria-hidden="true"></span>
@@ -995,6 +1083,7 @@ body { margin: 0; background: #101010; }
         <span class="reel-title"><span>Showreel</span><b>Jean Huynh</b></span>
         <span class="reel-badge" aria-hidden="true">YouTube · HD</span>
       </a>
+      </div>
     </div>
   </section>
 
@@ -1008,15 +1097,15 @@ body { margin: 0; background: #101010; }
         <p class="sec-note"><span lang="fr">Un cascadeur physique, polyvalent et rodé aux tournages internationaux. Ce qu’il apporte à votre équipe cascade&nbsp;:</span><span lang="en">A versatile physical stunt performer, used to international shoots. What he brings to your stunt team:</span></p>
       </div>
       <ul class="mstats reveal">
-        <li><b>≈15</b><span><span lang="fr">Projets en 5 ans</span><span lang="en">Projects in 5 years</span></span></li>
-        <li><b><span lang="fr">5<em>e</em></span><span lang="en">5<em>th</em></span></b><span><span lang="fr">Dan de taekwondo</span><span lang="en">Dan, taekwondo</span></span></li>
-        <li><b><span class="count" role="img" aria-label="21"></span><em>×</em></b><span><span lang="fr">Médaillé aux France</span><span lang="en">French championship medals</span></span></li>
-        <li><b>4</b><span><span lang="fr">Langues · anglais courant</span><span lang="en">Languages · fluent English</span></span></li>
+        <li><b>≈<span data-count="15">15</span></b><span><span lang="fr">Projets en 5 ans</span><span lang="en">Projects in 5 years</span></span></li>
+        <li><b><span lang="fr"><span data-count="5">5</span><em>e</em></span><span lang="en"><span data-count="5">5</span><em>th</em></span></b><span><span lang="fr">Dan de taekwondo</span><span lang="en">Dan, taekwondo</span></span></li>
+        <li><b><span data-count="21">21</span><em>×</em></b><span><span lang="fr">Médaillé aux France</span><span lang="en">French championship medals</span></span></li>
+        <li><b><span data-count="4">4</span></b><span><span lang="fr">Langues · anglais courant</span><span lang="en">Languages · fluent English</span></span></li>
       </ul>
       <ol class="mcards reveal">
         <li class="mc"><span class="mc-n" aria-hidden="true">01</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg><span lang="fr">Chutes &amp; impacts</span><span lang="en">Falls &amp; impacts</span></h3><p><span lang="fr">Bodystunt, chutes, réceptions&nbsp;: il encaisse, se relève et recommence, prise après prise.</span><span lang="en">Bodystunts, falls and landings: he takes the hit, gets up and goes again, take after take.</span></p><ul><li>Bodystunt</li><li><span lang="fr">Chutes</span><span lang="en">Falls</span></li><li>Impacts</li></ul></li>
         <li class="mc"><span class="mc-n" aria-hidden="true">02</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path></svg><span lang="fr">Combat &amp; armes</span><span lang="en">Fights &amp; weapons</span></h3><p><span lang="fr">Combat chorégraphié, maniement d’armes et gunfight, nourris par un 5e dan de taekwondo et la boxe.</span><span lang="en">Choreographed fights, weapon handling and gunfights, backed by a 5th Dan in taekwondo and boxing.</span></p><ul><li>Taekwondo</li><li><span lang="fr">Boxe</span><span lang="en">Boxing</span></li><li>Gunfight</li></ul></li>
-        <li class="mc"><span class="mc-n" aria-hidden="true">03</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v7"></path><circle cx="12" cy="12" r="3"></circle><path d="M9 15l-3 6M15 15l3 6M12 15v3"></path></svg><span lang="fr">Câble &amp; acrobatie</span><span lang="en">Wire &amp; acrobatics</span></h3><p><span lang="fr">Harnais, câble, acrobatie et tricking&nbsp;: à l’aise en l’air, précis à l’atterrissage.</span><span lang="en">Harness, wire, acrobatics and tricking: at ease in the air, precise on landing.</span></p><ul><li><span lang="fr">Câble</span><span lang="en">Wire</span></li><li><span lang="fr">Acrobatie</span><span lang="en">Acrobatics</span></li><li>Tricking</li></ul></li>
+        <li class="mc"><span class="mc-n" aria-hidden="true">03</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v7"></path><circle cx="12" cy="12" r="3"></circle><path d="M9 15l-3 6M15 15l3 6M12 15v3"></path></svg><span lang="fr">Câblage &amp; acrobatie</span><span lang="en">Wire &amp; acrobatics</span></h3><p><span lang="fr">Harnais, câblage, acrobatie et tricking&nbsp;: à l’aise en l’air, précis à l’atterrissage.</span><span lang="en">Harness, wire, acrobatics and tricking: at ease in the air, precise on landing.</span></p><ul><li><span lang="fr">Câblage</span><span lang="en">Wire</span></li><li><span lang="fr">Acrobatie</span><span lang="en">Acrobatics</span></li><li>Tricking</li></ul></li>
         <li class="mc"><span class="mc-n" aria-hidden="true">04</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path></svg><span lang="fr">Eau</span><span lang="en">Water</span></h3><p><span lang="fr">Nageur, plongeur niveau 2 (40&nbsp;m) et sauveteur BNSSA&nbsp;: un profil sûr pour les cascades aquatiques.</span><span lang="en">Swimmer, French Level 2 scuba diver (40 m) and qualified lifeguard: a safe pair of hands for water stunts.</span></p><ul><li><span lang="fr">Plongée 40 m</span><span lang="en">Scuba 40 m</span></li><li>BNSSA</li><li>Jet ski</li></ul></li>
         <li class="mc"><span class="mc-n" aria-hidden="true">05</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"></circle><circle cx="16" cy="7" r="3"></circle><path d="M3 20c0-3.3 2.2-6 5-6s5 2.7 5 6M11 20c0-3.3 2.2-6 5-6s5 2.7 5 6"></path></svg><span lang="fr">Doublure</span><span lang="en">Doubling</span></h3><p><span lang="fr">1,70&nbsp;m, 60&nbsp;kg, cheveux et yeux noirs. Doublure sur Jack Ryan, saison&nbsp;4.</span><span lang="en">5′7″, 132 lbs, black hair and eyes. Stunt double on Jack Ryan, season 4.</span></p><ul><li><span lang="fr">Doublure</span><span lang="en">Double</span></li><li>1,70 m · 60 kg</li><li>Jack Ryan</li></ul></li>
         <li class="mc"><span class="mc-n" aria-hidden="true">06</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6M14 10l6-6M4 4l16 16"></path><circle cx="12" cy="12" r="2"></circle></svg><span lang="fr">Chorégraphie</span><span lang="en">Fight design</span></h3><p><span lang="fr">Dès son premier grand plateau, il rejoint l’équipe qui conçoit les combats. Son cap&nbsp;: régleur de cascades.</span><span lang="en">On his first major set he joined the team designing the fights. His goal: stunt coordinator.</span></p><ul><li><span lang="fr">Conception des combats</span><span lang="en">Fight design</span></li><li><span lang="fr">Régleur</span><span lang="en">Coordinator</span></li></ul></li>
@@ -1033,7 +1122,7 @@ body { margin: 0; background: #101010; }
     </div>
   </section>
 
-  <div class="tapes" aria-hidden="true"><div class="tape-x b"><div class="tp-row"><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i><span lang="fr">Taekwondo 5e dan</span><span lang="en">Taekwondo 5th Dan</span></i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i>Montpellier · Paris</i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i><span lang="fr">Taekwondo 5e dan</span><span lang="en">Taekwondo 5th Dan</span></i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i>Montpellier · Paris</i></div></div><div class="tape-x a"><div class="tp-row"><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câble</span><span lang="en">Wire</span></i><i><span lang="fr">Eau</span><span lang="en">Water</span></i><i>Action</i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câble</span><span lang="en">Wire</span></i><i><span lang="fr">Eau</span><span lang="en">Water</span></i><i>Action</i></div></div></div>
+  <div class="tapes" aria-hidden="true"><div class="tape-x b"><div class="tp-row"><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i><span lang="fr">Taekwondo 5e dan</span><span lang="en">Taekwondo 5th Dan</span></i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i>Montpellier · Paris</i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i><span lang="fr">Taekwondo 5e dan</span><span lang="en">Taekwondo 5th Dan</span></i><i>Jean Huynh</i><i><span lang="fr">Cascadeur</span><span lang="en">Stunt performer</span></i><i>Montpellier · Paris</i></div></div><div class="tape-x a"><div class="tp-row"><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câblage</span><span lang="en">Wire</span></i><i><span lang="fr">Eau</span><span lang="en">Water</span></i><i>Action</i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câblage</span><span lang="en">Wire</span></i><i><span lang="fr">Eau</span><span lang="en">Water</span></i><i>Action</i></div></div></div>
 
   <section class="filmo" id="filmo">
     <div class="wrap">
@@ -1044,23 +1133,31 @@ body { margin: 0; background: #101010; }
         </div>
         <p class="sec-note"><span lang="fr">Longs-métrages, séries et spectacles, en France et à l’international.</span><span lang="en">Features, series and live shows, in France and abroad.</span></p>
       </div>
-      <ol class="posters reveal">
-        <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/lacible.jpg" alt="Affiche La Cible" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Mini-série</span><span lang="en">Mini-series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">La Cible</span><span class="pc-d"><span lang="fr">3 ép.</span><span lang="en">3 ep.</span></span></div></li>
-        <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/gign.jpg" alt="Affiche GIGN" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série TV</span><span lang="en">TV series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">GIGN</span><span class="pc-d"><span lang="fr">1 ép.</span><span lang="en">1 ep.</span></span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/bagarre.jpg" alt="Affiche Bagarre" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">Bagarre</span><span class="pc-d">J. Hollande</span></div></li>
-        <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/leslionnes.jpg" alt="Affiche Les Lionnes" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série TV</span><span lang="en">TV series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">Les Lionnes</span><span class="pc-d"><span lang="fr">1 ép.</span><span lang="en">1 ep.</span></span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/familyplan2.jpg" alt="Affiche The Family Plan 2" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">The Family Plan 2</span><span class="pc-d">S. Cellan Jones</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/oldguard2.jpg" alt="Affiche The Old Guard 2" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">The Old Guard 2</span><span class="pc-d">V. Mahoney</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/ko.jpg" alt="Affiche K.O." loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">K.O.</span><span class="pc-d">A. Blossier</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/balleperdue3.jpg" alt="Affiche Balle perdue 3" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">Balle perdue 3</span><span class="pc-d">G. Pierret</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/advitam.jpg" alt="Affiche Ad Vitam" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">Ad Vitam</span><span class="pc-d">R. Lauga</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/citeinterdite.jpg" alt="Affiche La Cité interdite" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film · rôle</span><span lang="en">Feature · role</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">La Cité interdite</span><span class="pc-d">G. Mainetti</span></div></li>
-        <li class="pc is-scene"><figure class="pc-img"><img src="assets/posters/zen.jpg" alt="Affiche Zen, la dernière" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Spectacle</span><span lang="en">Live show</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Zen, la dernière</span><span class="pc-d">M. Biaggi · Bercy</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/canaryblack.jpg" alt="Affiche Canary Black" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Canary Black</span><span class="pc-d">P. Morel</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/thekiller.jpg" alt="Affiche The Killer" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">The Killer</span><span class="pc-d">J. Woo</span></div></li>
-        <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/souslaseine.jpg" alt="Affiche Sous la Seine" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Sous la Seine</span><span class="pc-d">X. Gens</span></div></li>
-        <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/jackryan.jpg" alt="Affiche Jack Ryan saison 4" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série · doublure</span><span lang="en">Series · double</span></span></figure><div class="pc-cap"><span class="pc-y">2023</span><span class="pc-t">Jack Ryan (S4)</span><span class="pc-d"><span lang="fr">6 ép.</span><span lang="en">6 ep.</span></span></div></li>
-      </ol>
+      <p class="platforms reveal"><span class="pl-l"><span lang="fr">Diffusé sur</span><span lang="en">Streaming on</span></span><span>Netflix</span><span>Prime Video</span><span>Apple TV+</span><span>Peacock</span><span>TF1</span></p>
+    </div>
+    <div class="hs" id="hs">
+      <div class="hs-sticky">
+        <ol class="posters" id="hsTrack">
+          <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/lacible.jpg" alt="Affiche La Cible" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Mini-série</span><span lang="en">Mini-series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">La Cible</span><span class="pc-d"><span lang="fr">3 ép.</span><span lang="en">3 ep.</span></span></div></li>
+          <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/gign.jpg" alt="Affiche GIGN" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série TV</span><span lang="en">TV series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">GIGN</span><span class="pc-d"><span lang="fr">1 ép.</span><span lang="en">1 ep.</span></span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/bagarre.jpg" alt="Affiche Bagarre" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">Bagarre</span><span class="pc-d">J. Hollande</span></div></li>
+          <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/leslionnes.jpg" alt="Affiche Les Lionnes" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série TV</span><span lang="en">TV series</span></span></figure><div class="pc-cap"><span class="pc-y">2026</span><span class="pc-t">Les Lionnes</span><span class="pc-d"><span lang="fr">1 ép.</span><span lang="en">1 ep.</span></span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/familyplan2.jpg" alt="Affiche The Family Plan 2" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">The Family Plan 2</span><span class="pc-d">S. Cellan Jones</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/oldguard2.jpg" alt="Affiche The Old Guard 2" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">The Old Guard 2</span><span class="pc-d">V. Mahoney</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/ko.jpg" alt="Affiche K.O." loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">K.O.</span><span class="pc-d">A. Blossier</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/balleperdue3.jpg" alt="Affiche Balle perdue 3" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">Balle perdue 3</span><span class="pc-d">G. Pierret</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/advitam.jpg" alt="Affiche Ad Vitam" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">Ad Vitam</span><span class="pc-d">R. Lauga</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/citeinterdite.jpg" alt="Affiche La Cité interdite" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film · rôle</span><span lang="en">Feature · role</span></span></figure><div class="pc-cap"><span class="pc-y">2025</span><span class="pc-t">La Cité interdite</span><span class="pc-d">G. Mainetti</span></div></li>
+          <li class="pc is-scene"><figure class="pc-img"><img src="assets/posters/zen.jpg" alt="Affiche Zen, la dernière" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Spectacle</span><span lang="en">Live show</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Zen, la dernière</span><span class="pc-d">M. Biaggi · Bercy</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/canaryblack.jpg" alt="Affiche Canary Black" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Canary Black</span><span class="pc-d">P. Morel</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/thekiller.jpg" alt="Affiche The Killer" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">The Killer</span><span class="pc-d">J. Woo</span></div></li>
+          <li class="pc is-film"><figure class="pc-img"><img src="assets/posters/souslaseine.jpg" alt="Affiche Sous la Seine" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Film</span><span lang="en">Feature</span></span></figure><div class="pc-cap"><span class="pc-y">2024</span><span class="pc-t">Sous la Seine</span><span class="pc-d">X. Gens</span></div></li>
+          <li class="pc is-serie"><figure class="pc-img"><img src="assets/posters/jackryan.jpg" alt="Affiche Jack Ryan saison 4" loading="lazy" decoding="async"><span class="pc-kind"><span lang="fr">Série · doublure</span><span lang="en">Series · double</span></span></figure><div class="pc-cap"><span class="pc-y">2023</span><span class="pc-t">Jack Ryan (S4)</span><span class="pc-d"><span lang="fr">6 ép.</span><span lang="en">6 ep.</span></span></div></li>
+        </ol>
+        <div class="hs-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <div class="wrap">
       <a class="imdb reveal" href="https://www.imdb.com/name/nm13771185/" target="_blank" rel="noopener">
         <span class="imdb-l"><span class="imdb-logo">IMDb</span><span class="imdb-txt"><span lang="fr">La suite au générique</span><span lang="en">Full credits</span></span></span>
         <span class="imdb-cta"><span lang="fr">Profil IMDb</span><span lang="en">IMDb profile</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
@@ -1122,7 +1219,7 @@ body { margin: 0; background: #101010; }
         <figure class="gi g5"><img src="assets/img/port.jpg" alt="Jean Huynh sur un tournage de nuit au port" loading="lazy" decoding="async"><figcaption><span lang="fr">Tournage de nuit</span><span lang="en">Night shoot</span></figcaption></figure>
         <figure class="gi g6"><img src="assets/img/whitesuit.jpg" alt="Jean Huynh en costume blanc" loading="lazy" decoding="async"><figcaption>Action</figcaption></figure>
         <figure class="gi g7"><img src="assets/img/tarmac.jpg" alt="Jean Huynh sur un tarmac, en costume de tournage" loading="lazy" decoding="async"><figcaption><span lang="fr">Coulisses</span><span lang="en">Behind the scenes</span></figcaption></figure>
-        <p class="gal-tile g8" aria-hidden="true"><span lang="fr">Combat</span><span lang="en">Fight</span><span class="k" lang="fr">Chutes</span><span class="k" lang="en">Falls</span><span lang="fr">Câble</span><span lang="en">Wire</span><span class="k" lang="fr">Eau</span><span class="k" lang="en">Water</span></p>
+        <p class="gal-tile g8" aria-hidden="true"><span lang="fr">Combat</span><span lang="en">Fight</span><span class="k" lang="fr">Chutes</span><span class="k" lang="en">Falls</span><span lang="fr">Câblage</span><span lang="en">Wire</span><span class="k" lang="fr">Eau</span><span class="k" lang="en">Water</span></p>
       </div>
     </div>
   </section>
@@ -1136,7 +1233,7 @@ body { margin: 0; background: #101010; }
             <span class="press-meta"><b>Interview</b> · <span lang="fr">10 juillet 2025</span><span lang="en">July 10, 2025</span> · <span lang="fr">par</span><span lang="en">by</span> Marie Gineste</span>
           </div>
           <h2 class="press-t">« Tomber juste »</h2>
-          <p class="press-p"><span lang="fr">Chutes, impacts, câble, combat&nbsp;: Jean raconte son métier de cascadeur physique, ses débuts sur Jack Ryan et les coulisses des tournages en France et à l’étranger.</span><span lang="en">Falls, impacts, wire work and fights: Jean talks about his job as a physical stunt performer, his start on Jack Ryan and life on set in France and abroad.</span></p>
+          <p class="press-p"><span lang="fr">Chutes, impacts, câblage, combat&nbsp;: Jean raconte son métier de cascadeur physique, ses débuts sur Jack Ryan et les coulisses des tournages en France et à l’étranger.</span><span lang="en">Falls, impacts, wire work and fights: Jean talks about his job as a physical stunt performer, his start on Jack Ryan and life on set in France and abroad.</span></p>
           <ul class="press-list">
             <li><b>01</b><span><span lang="fr"><strong>Ses débuts</strong>&nbsp;: un casting, cinq cascadeurs retenus, et trois mois sur Jack Ryan.</span><span lang="en"><strong>His start</strong>: one casting call, five stunt performers selected, and three months on Jack Ryan.</span></span></li>
             <li><b>02</b><span><span lang="fr"><strong>Une prise mémorable</strong>&nbsp;: un câble le projette deux mètres plus loin que prévu, et la prise est gardée.</span><span lang="en"><strong>A memorable take</strong>: a wire throws him two metres past his mark, and the take is kept.</span></span></li>
@@ -1160,7 +1257,7 @@ body { margin: 0; background: #101010; }
         <p class="kick">Bio</p>
         <h2 class="hd"><span class="o"><span lang="fr">En quelques</span><span lang="en">In a few</span></span><span lang="fr">mots</span><span lang="en">words</span><span class="r">.</span></h2>
         <div class="bio-txt">
-          <p><span lang="fr">Casse-cou depuis l’enfance, <strong>ceinture noire 5e dan de taekwondo</strong> et diplômé en STAPS, Jean Huynh est un cascadeur physique&nbsp;: <strong>chutes, impacts, combats armés et câble</strong>.</span><span lang="en">A daredevil since childhood, a <strong>5th Dan taekwondo black belt</strong> and a sports science graduate, Jean Huynh is a physical stunt performer: <strong>falls, impacts, weapon fights and wire work</strong>.</span></p>
+          <p><span lang="fr">Casse-cou depuis l’enfance, <strong>ceinture noire 5e dan de taekwondo</strong> et diplômé en STAPS, Jean Huynh est un cascadeur physique&nbsp;: <strong>chutes, impacts, combats armés et câblage</strong>.</span><span lang="en">A daredevil since childhood, a <strong>5th Dan taekwondo black belt</strong> and a sports science graduate, Jean Huynh is a physical stunt performer: <strong>falls, impacts, weapon fights and wire work</strong>.</span></p>
           <p><span lang="fr">Depuis 2019, il travaille sur des productions françaises et internationales. Dès son premier grand tournage, Jack Ryan, il intègre l’équipe qui conçoit les chorégraphies. Suivront notamment The Old Guard 2, Sous la Seine, GIGN et K.O.&nbsp;: une quinzaine de projets en cinq ans.</span><span lang="en">Since 2019 he has worked on French and international productions. On his first major shoot, Jack Ryan, he joined the team designing the fight choreography. Credits since include The Old Guard 2, Under Paris, GIGN and K.O.: around fifteen projects in five years.</span></p>
           <p><span lang="fr">Basé à Montpellier, il tourne entre Paris et l’étranger. Son prochain cap&nbsp;: devenir régleur de cascades et développer le jeu d’acteur.</span><span lang="en">Based in Montpellier, he works between Paris and abroad. Next goal: becoming a stunt coordinator and developing his acting.</span></p>
         </div>
@@ -1176,7 +1273,7 @@ body { margin: 0; background: #101010; }
           <div><dt><span lang="fr">Né à</span><span lang="en">Born in</span></dt><dd>Mont-de-Marsan</dd></div>
           <div><dt><span lang="fr">Basé à</span><span lang="en">Based in</span></dt><dd>Montpellier</dd></div>
           <div><dt><span lang="fr">1er tournage</span><span lang="en">First shoot</span></dt><dd>Jack Ryan (S4)</dd></div>
-          <div><dt><span lang="fr">Spécialité</span><span lang="en">Specialty</span></dt><dd><span lang="fr">Chutes, impacts, armes, câble</span><span lang="en">Falls, impacts, weapons, wire</span></dd></div>
+          <div><dt><span lang="fr">Spécialité</span><span lang="en">Specialty</span></dt><dd><span lang="fr">Chutes, impacts, armes, câblage</span><span lang="en">Falls, impacts, weapons, wire</span></dd></div>
           <div><dt><span lang="fr">Objectif</span><span lang="en">Goal</span></dt><dd><span lang="fr">Régleur de cascades</span><span lang="en">Stunt coordinator</span></dd></div>
         </dl>
       </aside>
@@ -1224,7 +1321,7 @@ body { margin: 0; background: #101010; }
     </div>
   </section>
 
-  <div class="tapes" aria-hidden="true"><div class="tape-x a"><div class="tp-row"><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câble</span><span lang="en">Wire</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câble</span><span lang="en">Wire</span></i></div></div></div>
+  <div class="tapes" aria-hidden="true"><div class="tape-x a"><div class="tp-row"><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câblage</span><span lang="en">Wire</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Cascade</span><span lang="en">Stunt</span></i><i><span lang="fr">Combat</span><span lang="en">Fight</span></i><i><span lang="fr">Booker Jean</span><span lang="en">Book Jean</span></i><i><span lang="fr">Chutes</span><span lang="en">Falls</span></i><i><span lang="fr">Câblage</span><span lang="en">Wire</span></i></div></div></div>
 
   <section class="book" id="contact">
     <div class="wrap book-grid">
@@ -1286,6 +1383,96 @@ body { margin: 0; background: #101010; }
       reel.replaceWith(box);
       f.focus();
     });
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = function () { return window.innerWidth <= 900; };
+
+  // Titres : masque ligne par ligne
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 }) : null;
+  document.querySelectorAll('.hd').forEach(function (h) {
+    var inner = document.createElement('span'); inner.className = 'mask-in';
+    while (h.firstChild) inner.appendChild(h.firstChild);
+    var m = document.createElement('span'); m.className = 'mask'; m.appendChild(inner);
+    h.appendChild(m); h.classList.add('split');
+    if (io && !reduce) io.observe(h); else h.classList.add('in');
+  });
+
+  // Compteurs
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var cio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      var el = e.target, n = Number(el.dataset.count), t0 = null;
+      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(n * ease(k)); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 }) : null;
+  if (cio && !reduce) document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = '0'; cio.observe(el); });
+
+  // Showreel plein écran + filmographie horizontale + parallaxe + dock
+  var stage = document.getElementById('reelStage');
+  var hs = document.getElementById('hs'), track = document.getElementById('hsTrack'), bar = hs && hs.querySelector('.hs-bar');
+  var dock = document.querySelector('.dock'), hero = document.querySelector('.hero'), book = document.getElementById('contact');
+  var pars = Array.prototype.slice.call(document.querySelectorAll('.gi img, .press-img .pic'));
+  var dist = 0;
+  function layout() {
+    if (!hs || !track) return;
+    if (mobile()) { hs.style.height = ''; track.style.transform = ''; return; }
+    dist = Math.max(0, track.scrollWidth - window.innerWidth);
+    hs.style.height = (window.innerHeight + dist) + 'px';
+  }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function frame() {
+    var vh = window.innerHeight, vw = document.documentElement.clientWidth;
+    if (stage) {
+      var f = stage.querySelector('.reel-frame');
+      if (f && !mobile()) {
+        var r = stage.getBoundingClientRect();
+        var p = clamp(-r.top / Math.max(1, r.height - vh) * 1.6);
+        var w0 = Math.min(1192, vw * 0.9), w1 = Math.min(vw, vh * 16 / 9);
+        f.style.width = (w0 + (w1 - w0) * p) + 'px';
+      } else if (f) { f.style.width = ''; }
+    }
+    if (hs && track && !mobile()) {
+      var hr = hs.getBoundingClientRect();
+      var hp = clamp(-hr.top / Math.max(1, hr.height - vh));
+      track.style.transform = 'translate3d(' + (-hp * dist) + 'px,0,0)';
+      if (bar) bar.style.setProperty('--hp', hp);
+    }
+    if (!reduce) pars.forEach(function (img) {
+      var b = img.parentNode.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      img.style.translate = '0 ' + (((b.top + b.height / 2) - vh / 2) * -0.07) + 'px';
+    });
+    if (dock && hero) {
+      var past = hero.getBoundingClientRect().bottom < vh * 0.4;
+      var atEnd = book && book.getBoundingClientRect().top < vh * 0.75;
+      dock.classList.toggle('on', past && !atEnd);
+    }
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { layout(); frame(); });
+  window.addEventListener('load', function () { layout(); frame(); });
+  layout(); frame();
+
+  // Curseur
+  if (window.matchMedia('(pointer: fine)').matches && !reduce) {
+    var cur = document.querySelector('.cur'), lab = cur.querySelector('.cur-l');
+    var x = -100, y = -100, cx = -100, cy = -100;
+    window.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; cur.classList.add('on'); }, { passive: true });
+    document.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target, fr = document.documentElement.lang === 'en';
+      cur.classList.remove('is-link', 'is-label');
+      if (t.closest('.reel-frame:not(.is-playing)')) { cur.classList.add('is-label'); lab.textContent = fr ? '▶ Play' : '▶ Lire'; }
+      else if (t.closest('.pc, .gi')) { cur.classList.add('is-label'); lab.textContent = fr ? 'View' : 'Voir'; }
+      else if (t.closest('a, button')) { cur.classList.add('is-link'); }
+    });
+    (function loop() { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(loop); })();
   }
 })();
 </script>
