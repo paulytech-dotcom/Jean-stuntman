@@ -885,6 +885,9 @@ body { margin: 0; background: #101010; }
   .name-lock .hero-name .l { font-size: 72px; }
   .name-lock .badge { font-size: 14px; }
 }
+
+.reel-frame.is-playing { cursor: default; }
+.reel-frame iframe { position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; border: 0; background: #000; }
 </style>
 </head>
 <body>
@@ -982,7 +985,7 @@ body { margin: 0; background: #101010; }
         </div>
         <p class="sec-note"><span lang="fr">Combats, chutes, câble et cascades aquatiques&nbsp;: une sélection de son travail sur les plateaux.</span><span lang="en">Fights, falls, wire work and water stunts: a selection of his work on set.</span></p>
       </div>
-      <a class="reel-frame reveal" href="https://www.youtube.com/watch?v=VIqqSGx5h1s" target="_blank" rel="noopener" aria-label="Showreel Jean Huynh (YouTube)">
+      <a class="reel-frame reveal" href="https://www.youtube.com/watch?v=VIqqSGx5h1s" target="_blank" rel="noopener" data-yt="VIqqSGx5h1s" aria-label="Lire le showreel de Jean Huynh · Play Jean Huynh’s showreel">
         <img class="pic" src="assets/img/showreel.jpg" alt="" loading="lazy" decoding="async">
         <span class="reel-shade" aria-hidden="true"></span>
         <span class="reel-lb t" aria-hidden="true"></span><span class="reel-lb b" aria-hidden="true"></span>
@@ -1267,6 +1270,23 @@ body { margin: 0; background: #101010; }
   document.querySelectorAll('[data-strip]').forEach(function (b) {
     b.addEventListener('click', function () { if (strip) strip.scrollBy({ left: Number(b.dataset.strip) * 312, behavior: 'smooth' }); });
   });
+  var reel = document.querySelector('[data-yt]');
+  if (reel) {
+    reel.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = reel.dataset.yt;
+      var box = document.createElement('div');
+      box.className = reel.className + ' is-playing';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title = 'Showreel Jean Huynh';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      reel.replaceWith(box);
+      f.focus();
+    });
+  }
 })();
 </script>
 </body>
