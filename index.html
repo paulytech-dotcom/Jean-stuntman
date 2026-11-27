@@ -967,6 +967,18 @@ body { margin: 0; background: #101010; }
 .hd.split .mask { flex: 1 1 auto; min-width: 0; }
 .foot { padding-bottom: 110px; }
 
+
+/* Langues : lecture claire */
+.langs2 { gap: 0; }
+.langs2 li { display: grid; grid-template-columns: minmax(0, 1fr) auto 86px; align-items: center; gap: 14px; padding: 9px 0 8px; border-bottom: 1px solid rgba(16,16,16,.12); }
+.langs2 .ln { font-size: 19px; }
+.langs2 .lv { text-align: right; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #4A4A4F; }
+.lb4 { display: inline-flex; gap: 3px; }
+.lb4 i { width: 16px; height: 6px; background: rgba(16,16,16,.14); }
+.lb4[data-l="4"] i, .lb4[data-l="2"] i:nth-child(-n+2), .lb4[data-l="1"] i:first-child { background: #C92A20; }
+.cs-lang dd { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; text-transform: none; letter-spacing: -0.01em; }
+.lang { align-items: center; }
+.lang-ic { width: 16px; height: 16px; margin: 0 4px 0 9px; color: rgba(243,240,234,.6); }
 </style>
 </head>
 <body>
@@ -1000,9 +1012,9 @@ body { margin: 0; background: #101010; }
         <a class="nav-link" href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
       </nav>
       <div class="nav-r">
-        <div class="lang" role="group" aria-label="Langue · Language">
-          <button type="button" aria-pressed="true" data-lang="fr">FR</button>
-          <button type="button" aria-pressed="false" data-lang="en">EN</button>
+        <div class="lang" role="group" aria-label="Langue du site · Site language"><svg class="ic lang-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+          <button type="button" aria-pressed="true" data-lang="fr" title="Français">FR</button>
+          <button type="button" aria-pressed="false" data-lang="en" title="English">EN</button>
         </div>
         <a class="btn btn-red btn-sm nav-cta" href="#contact"><span lang="fr">Booker</span><span lang="en">Book</span></a>
       </div>
@@ -1100,7 +1112,7 @@ body { margin: 0; background: #101010; }
         <li><b>≈<span data-count="15">15</span></b><span><span lang="fr">Projets en 5 ans</span><span lang="en">Projects in 5 years</span></span></li>
         <li><b><span lang="fr"><span data-count="5">5</span><em>e</em></span><span lang="en"><span data-count="5">5</span><em>th</em></span></b><span><span lang="fr">Dan de taekwondo</span><span lang="en">Dan, taekwondo</span></span></li>
         <li><b><span data-count="21">21</span><em>×</em></b><span><span lang="fr">Médaillé aux France</span><span lang="en">French championship medals</span></span></li>
-        <li><b><span data-count="4">4</span></b><span><span lang="fr">Langues · anglais courant</span><span lang="en">Languages · fluent English</span></span></li>
+        <li><b><span data-count="4">4</span></b><span><span lang="fr">Langues parlées, dont l’anglais courant</span><span lang="en">Languages spoken, incl. fluent English</span></span></li>
       </ul>
       <ol class="mcards reveal">
         <li class="mc"><span class="mc-n" aria-hidden="true">01</span><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg><span lang="fr">Chutes &amp; impacts</span><span lang="en">Falls &amp; impacts</span></h3><p><span lang="fr">Bodystunt, chutes, réceptions&nbsp;: il encaisse, se relève et recommence, prise après prise.</span><span lang="en">Bodystunts, falls and landings: he takes the hit, gets up and goes again, take after take.</span></p><ul><li>Bodystunt</li><li><span lang="fr">Chutes</span><span lang="en">Falls</span></li><li>Impacts</li></ul></li>
@@ -1115,7 +1127,7 @@ body { margin: 0; background: #101010; }
         <dl class="cs-dl">
           <div class="cs"><dt>Base</dt><dd>Montpellier · Paris</dd></div>
           <div class="cs"><dt><span lang="fr">Mobilité</span><span lang="en">Travel</span></dt><dd><span lang="fr">France &amp; international</span><span lang="en">France &amp; worldwide</span></dd></div>
-          <div class="cs"><dt><span lang="fr">Langues</span><span lang="en">Languages</span></dt><dd><span lang="fr">FR · EN courant · VI · ES</span><span lang="en">FR · fluent EN · VI · ES</span></dd></div>
+          <div class="cs cs-lang"><dt><span lang="fr">Langues parlées</span><span lang="en">Languages spoken</span></dt><dd><span lang="fr">Français, anglais courant, vietnamien (oral), espagnol (notions)</span><span lang="en">French, fluent English, spoken Vietnamese, basic Spanish</span></dd></div>
           <div class="cs"><dt><span lang="fr">Sécurité</span><span lang="en">Safety</span></dt><dd>PSE2 · BNSSA · BPJEPS</dd></div>
         </dl>
       </div>
@@ -1194,7 +1206,7 @@ body { margin: 0; background: #101010; }
           <div class="tape-row">
             <div><h3 class="sh"><span lang="fr">Permis</span><span lang="en">Licences</span></h3><ul class="lic"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l1.6-5A2 2 0 0 1 7.5 8.6h9a2 2 0 0 1 1.9 1.4L20 15v3H4z"></path><circle cx="7.5" cy="18" r="1.6"></circle><circle cx="16.5" cy="18" r="1.6"></circle><path d="M4 13h16"></path></svg><span lang="fr">Voiture</span><span lang="en">Car</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3"></circle><circle cx="18.5" cy="16.5" r="3"></circle><path d="M5.5 16.5l4-6h5l4 6M9.5 10.5L8 7H6M14.5 10.5l1.5-3.5h2.5"></path></svg><span lang="fr">Moto</span><span lang="en">Motorcycle</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4h-13zM6 15l1-5h9l3 5M10 10V6h4"></path></svg><span lang="fr">Bateau</span><span lang="en">Boat</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3 0 4-3 8-3h5l3-3h2l-1.5 5.5c-.4 1.5-1.8 2.5-3.3 2.5H5a2 2 0 0 1-2-2zM11 13l2-4h3"></path></svg>Jet ski</li></ul></div>
             <div><h3 class="sh"><span lang="fr">Langues</span><span lang="en">Languages</span></h3>
-              <ul class="langs"><li><span lang="fr">Français</span><span lang="en">French</span></li><li><span><span lang="fr">Anglais</span><span lang="en">English</span></span><span class="lv"><span lang="fr">Courant</span><span lang="en">Fluent</span></span></li><li><span><span lang="fr">Vietnamien</span><span lang="en">Vietnamese</span></span><span class="lv"><span lang="fr">Oral</span><span lang="en">Spoken</span></span></li><li><span><span lang="fr">Espagnol</span><span lang="en">Spanish</span></span><span class="lv"><span lang="fr">Notions</span><span lang="en">Basic</span></span></li></ul>
+              <ul class="langs langs2"><li><span class="ln"><span lang="fr">Français</span><span lang="en">French</span></span><span class="lb4" data-l="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lv"><span lang="fr">Courant</span><span lang="en">Fluent</span></span></li><li><span class="ln"><span lang="fr">Anglais</span><span lang="en">English</span></span><span class="lb4" data-l="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lv"><span lang="fr">Courant</span><span lang="en">Fluent</span></span></li><li><span class="ln"><span lang="fr">Vietnamien</span><span lang="en">Vietnamese</span></span><span class="lb4" data-l="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lv"><span lang="fr">Oral</span><span lang="en">Spoken</span></span></li><li><span class="ln"><span lang="fr">Espagnol</span><span lang="en">Spanish</span></span><span class="lb4" data-l="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lv"><span lang="fr">Notions</span><span lang="en">Basic</span></span></li></ul>
             </div>
           </div>
         </div>
